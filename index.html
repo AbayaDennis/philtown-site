@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" href="assets/favicon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root{
     --navy:#1c2756;
@@ -27,7 +27,7 @@
     --white:#fff;
     --radius:18px;
     --shadow:0 20px 50px -20px rgba(20,28,64,.25);
-    --serif:'Plus Jakarta Sans', 'Manrope', system-ui, sans-serif;
+    --serif:'Plus Jakarta Sans','Manrope',system-ui,sans-serif;
     --sans:'Manrope', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -71,44 +71,27 @@
   .burger svg{width:22px;height:22px;color:var(--navy)}
 
   /* Hero */
-  .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:140px 0 60px;color:#fff;overflow:hidden;
-    background:radial-gradient(900px 600px at 85% 20%,rgba(122,166,58,.22),transparent 60%),radial-gradient(700px 500px at 0% 100%,rgba(60,80,170,.35),transparent 60%),linear-gradient(160deg,#1c2756 0%,#0d1330 70%)}
-  .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(180deg,#000 0%,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 85%)}
-  .hero .wrap{position:relative;z-index:2}
-  .hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
-  .hero .eyebrow{color:var(--leaf-2)}
-  .hero h1{color:#fff;font-size:clamp(42px,5.6vw,80px);max-width:700px;margin:18px 0 22px}
-  .collage{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px;height:520px}
-  .collage figure{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -25px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.12);animation:fadeup .9s ease both}
-  .collage img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
-  .collage figure:hover img{transform:scale(1.05)}
-  .collage figcaption{position:absolute;left:12px;bottom:12px;font-size:12px;font-weight:600;background:rgba(13,19,48,.72);backdrop-filter:blur(6px);padding:6px 11px;border-radius:999px}
-  .collage .c1{grid-row:1/3;animation-delay:.1s}
-  .collage .c1 figcaption{top:12px;bottom:auto}
-  .collage .c2{animation-delay:.25s;margin-top:40px}
-  .collage .c3{animation-delay:.4s;margin-bottom:40px}
-  .now-selling{position:absolute;left:-36px;bottom:36px;z-index:3;display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border-radius:16px;padding:14px 18px;box-shadow:0 24px 50px -16px rgba(0,0,0,.5);animation:fadeup .9s .6s ease both}
-  .now-selling small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--leaf);font-weight:700}
-  .now-selling b{font-size:14px;color:var(--navy)}
-  .now-selling .dot{width:10px;height:10px;border-radius:50%;background:var(--leaf);box-shadow:0 0 0 5px rgba(122,166,58,.25)}
-  .leaf{position:absolute;right:-26px;top:-26px;width:70px;height:70px;color:var(--leaf);opacity:.9;z-index:0}
+  .hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;padding:150px 0 0;color:#fff;overflow:hidden;
+    background:
+      linear-gradient(180deg,rgba(13,19,48,.60) 0%,rgba(13,19,48,.20) 45%,rgba(13,19,48,.88) 100%),
+      url('assets/hero.jpg') center/cover no-repeat,
+      linear-gradient(160deg,#1c2756,#0d1330)}
+  .hero .wrap{position:relative;z-index:2;width:min(1200px,92vw)}
+  .hero-inner{max-width:780px;padding-bottom:56px}
+  .hero-pill{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px);padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600}
+  .hero-pill i{width:8px;height:8px;border-radius:50%;background:var(--leaf-2);box-shadow:0 0 0 4px rgba(148,191,79,.3)}
+  .hero h1{color:#fff;font-size:clamp(40px,6vw,82px);margin:22px 0}
   .hero h1 em{font-style:normal;color:var(--leaf-2)}
-  .hero p{font-size:18px;max-width:560px;color:rgba(255,255,255,.85)}
+  .hero p{font-size:18px;max-width:560px;color:rgba(255,255,255,.88)}
   .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:70px;border-top:1px solid rgba(255,255,255,.2)}
-  .stat{padding:26px 24px 0 0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:0;background:rgba(13,19,48,.6);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);border-bottom:0;border-radius:20px 20px 0 0;padding:0 28px}
+  .stat{padding:26px 24px 22px 0}
   .stat + .stat{padding-left:24px;border-left:1px solid rgba(255,255,255,.2)}
-  .stat b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(30px,3.4vw,44px);color:#fff}
+  .stat b{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(28px,3.2vw,42px);color:#fff;letter-spacing:-.02em}
   .stat span{font-size:13.5px;color:rgba(255,255,255,.7)}
 
   /* About */
   .about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:70px;align-items:center}
-  .about-media{position:relative}
-  .about-media img{border-radius:var(--radius);aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:var(--shadow)}
-  .about-media .float{position:absolute;right:-28px;bottom:40px;width:46%;border:6px solid var(--cream);border-radius:var(--radius);aspect-ratio:1;object-fit:cover}
-  .about-badge{position:absolute;left:-22px;top:36px;background:var(--navy);color:#fff;border-radius:16px;padding:20px 22px;box-shadow:var(--shadow)}
-  .about-badge b{font-family:var(--serif);font-size:38px;font-weight:500;display:block;line-height:1;color:var(--leaf-2)}
-  .about-badge span{font-size:13px;opacity:.85}
   .journey{position:relative;background:linear-gradient(160deg,var(--navy) 0%,var(--navy-ink) 100%);color:#fff;border-radius:24px;padding:40px 40px 0;overflow:hidden;box-shadow:var(--shadow)}
   .journey::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(122,166,58,.28),transparent 65%);right:-160px;top:-160px}
   .journey::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:36px 36px;pointer-events:none}
@@ -121,15 +104,20 @@
   .timeline li::before{content:"";position:absolute;left:-30px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--navy);border:2.5px solid var(--leaf)}
   .timeline li.now::before{background:var(--leaf);box-shadow:0 0 0 6px rgba(122,166,58,.25)}
   .timeline .yr{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--leaf-2)}
-  .timeline b{display:block;font-family:var(--serif);font-weight:500;font-size:19px;margin:2px 0 2px}
+  .timeline b{display:block;font-family:var(--serif);font-weight:600;font-size:18px;margin:2px 0}
   .timeline p{font-size:13.5px;color:rgba(255,255,255,.65)}
   .journey-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:8px -40px 0;border-top:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
   .journey-stats div{padding:20px 22px}
   .journey-stats div + div{border-left:1px solid rgba(255,255,255,.12)}
-  .journey-stats b{display:block;font-family:var(--serif);font-weight:500;font-size:30px;color:var(--leaf-2);line-height:1.1}
+  .journey-stats b{display:block;font-family:var(--serif);font-weight:700;font-size:28px;color:var(--leaf-2);line-height:1.1}
   .journey-stats span{font-size:12px;color:rgba(255,255,255,.65);line-height:1.35;display:block;margin-top:4px}
-  @media (max-width:1000px){.journey{order:2}}
-  @media (max-width:640px){.journey{padding:30px 24px 0}.journey-stats{margin:8px -24px 0}.journey-stats div{padding:16px 14px}.journey-stats b{font-size:24px}}
+  .history{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 22px}
+  .history summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:700;color:var(--navy);display:flex;justify-content:space-between;align-items:center}
+  .history summary::-webkit-details-marker{display:none}
+  .history summary::after{content:"+";font-size:22px;color:var(--leaf)}
+  .history[open] summary::after{content:"–"}
+  .history p{color:var(--muted);font-size:14.5px;margin-bottom:14px}
+  .history[open]{padding-bottom:8px}
   .mv{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
   .mv-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
   .mv-card h3{font-size:22px;margin-bottom:8px}
@@ -153,7 +141,7 @@
   .promo-visual{position:relative}
   .promo-visual img{border-radius:22px;aspect-ratio:5/4;object-fit:cover;width:100%}
   .promo-card{position:absolute;left:-30px;bottom:-30px;background:#fff;color:var(--ink);border-radius:18px;padding:22px 24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);max-width:290px}
-  .promo-card b{font-family:var(--serif);font-size:26px;font-weight:500;color:var(--navy);display:block;line-height:1.15}
+  .promo-card b{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--navy);display:block;line-height:1.15}
   .promo-card small{color:var(--muted);font-size:12.5px}
   .fineprint{font-size:12.5px;color:rgba(255,255,255,.55);margin-top:16px}
 
@@ -179,7 +167,7 @@
   .status.soon{background:#f4b740;color:#3a2a00}
   .card-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
   .card-type{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--leaf)}
-  .card h3{font-size:23px;margin:6px 0 8px}
+  .card h3{font-size:22px;margin:6px 0 8px}
   .card p{font-size:14px;color:var(--muted);flex:1}
   .card-more{margin-top:16px;font-weight:600;font-size:14px;color:var(--navy);display:inline-flex;align-items:center;gap:6px}
   .card-more svg{width:16px;height:16px;transition:.25s}
@@ -274,14 +262,16 @@
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
   .reveal.in{opacity:1;transform:none}
 
-  /* Mobile */
-  .mobile-menu{display:none}
+  /* Mobile menu (hidden on desktop) */
+  .mm-overlay,.mobile-menu{display:none}
+
   @media (max-width:1000px){
     .menu,.nav-cta .btn{display:none}
     .burger{display:flex}
-    .mm-overlay{position:fixed;inset:0;z-index:69;background:rgba(9,13,32,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s ease}
+
+    .mm-overlay{display:block;position:fixed;inset:0;z-index:69;background:rgba(9,13,32,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s ease}
     .mm-overlay.open{opacity:1;pointer-events:auto}
-    .mobile-menu{position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(360px,86vw);background:#fff;color:var(--ink);display:flex;flex-direction:column;padding:18px 22px 24px;box-shadow:-20px 0 50px -10px rgba(0,0,0,.3);transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow-y:auto}
+    .mobile-menu{display:flex;position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(360px,86vw);background:#fff;color:var(--ink);flex-direction:column;padding:18px 22px 24px;box-shadow:-20px 0 50px -10px rgba(0,0,0,.3);transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow-y:auto}
     .mobile-menu.open{transform:none}
     .mm-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--line)}
     .mm-top img{height:40px;width:auto}
@@ -302,13 +292,9 @@
     .mm-quick svg{width:17px;height:17px;color:var(--leaf)}
     .mm-meta{margin-top:16px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.6}
     body.menu-open{overflow:hidden}
-    .hero-grid{grid-template-columns:1fr;gap:50px}
-    .collage{height:420px}
-    .now-selling{left:12px;bottom:-20px}
-    .leaf{right:-8px}
+
     .about-grid,.promo-grid,.inq-grid,.contact-grid{grid-template-columns:1fr;gap:50px}
-    .about-media .float{right:-8px}
-    .about-badge{left:-8px}
+    .journey{order:2}
     .grid{grid-template-columns:1fr 1fr}
     .foot-top{grid-template-columns:1fr 1fr}
     .modal-body{grid-template-columns:1fr}
@@ -316,8 +302,7 @@
   }
   @media (max-width:640px){
     section{padding:80px 0}
-    .stats{grid-template-columns:1fr 1fr}
-    .collage{height:340px;gap:10px}
+    .stats{grid-template-columns:1fr 1fr;padding:0 20px}
     .stat:nth-child(3){padding-left:0;border-left:0}
     .stat{padding-bottom:18px}
     .grid,.mv,.fields,.cond.show{grid-template-columns:1fr}
@@ -328,6 +313,11 @@
     .foot-top{grid-template-columns:1fr}
     .tabs{width:100%}
     .tab{flex:1;justify-content:center;padding:12px 10px}
+    .journey{padding:30px 24px 0}
+    .journey-stats{margin:8px -24px 0}
+    .journey-stats div{padding:16px 14px}
+    .journey-stats b{font-size:22px}
+    .hero-inner{padding-bottom:40px}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
@@ -352,6 +342,7 @@
   </div>
 </header>
 
+<!-- MOBILE MENU -->
 <div class="mm-overlay" id="mmOverlay"></div>
 <aside class="mobile-menu" id="mobileMenu" aria-label="Mobile menu" aria-hidden="true">
   <div class="mm-top">
@@ -380,28 +371,19 @@
 <!-- HERO -->
 <section class="hero" id="home">
   <div class="wrap">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <span class="eyebrow">Philtown Properties, Inc.</span>
-        <h1>Building <em>masterpieces</em>, building communities.</h1>
-        <p>From hillside subdivisions in Laguna and Tagaytay to landmark towers in Bonifacio Global City — homes and communities designed for balanced, sustainable living.</p>
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">Explore our projects
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a href="#promo" class="btn btn-ghost">See buyer promo</a>
-        </div>
-      </div>
-      <div class="collage" aria-hidden="true">
-        <figure class="c1"><img src="https://static.wixstatic.com/media/ca7195_60125a0ea29c489daf49adc46661e854~mv2.jpeg/v1/fill/w_520,h_760,al_c,q_85/omp.jpg" alt="" /><figcaption>One McKinley Place · BGC</figcaption></figure>
-        <figure class="c2"><img src="https://static.wixstatic.com/media/ca7195_860c47f269214c8e834ae65ba36e558f~mv2.jpg/v1/fill/w_520,h_380,al_c,q_85/seira.jpg" alt="" /><figcaption>Seira model · Mango Grove</figcaption></figure>
-        <figure class="c3"><img src="https://static.wixstatic.com/media/ca7195_d43f43ca8dd54b398934fe4b758c165f~mv2.jpg/v1/fill/w_520,h_380,al_c,q_85/hds.jpg" alt="" /><figcaption>Hacienda del Sol</figcaption></figure>
-        <div class="now-selling"><span class="dot"></span><div><small>Now selling</small><b>Mango Grove &amp; Hacienda del Sol</b></div></div>
-        <svg class="leaf" viewBox="0 0 100 100"><path d="M0 100 C0 40 40 0 100 0 C100 60 60 100 0 100Z" fill="currentColor"/></svg>
+    <div class="hero-inner">
+      <span class="hero-pill"><i></i> Now selling · Mango Grove &amp; Hacienda del Sol</span>
+      <h1>Building <em>masterpieces</em>, building communities.</h1>
+      <p>A leading real estate developer creating self-contained, sustainable communities with the infrastructure, facilities and services for well-balanced living.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">Explore our projects
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#promo" class="btn btn-ghost">See buyer promo</a>
       </div>
     </div>
     <div class="stats">
+      <div class="stat"><b>1995</b><span>Year established</span></div>
       <div class="stat"><b data-count="20">0</b><span>Projects developed</span></div>
-      <div class="stat"><b data-count="4">0</b><span>Provinces &amp; cities — Laguna, Cavite, Batangas, Metro Manila</span></div>
       <div class="stat"><b data-count="43">0</b><span>Storeys — One McKinley Place</span></div>
       <div class="stat"><b data-count="1600" data-suffix="+">0</b><span>Units at Hacienda del Sol</span></div>
     </div>
@@ -413,36 +395,48 @@
   <div class="wrap about-grid">
     <div class="journey reveal">
       <div class="journey-head">
-        <span class="journey-kicker">Our journey</span>
-        <h3>Decades of building across Luzon</h3>
+        <span class="journey-kicker">Our company</span>
+        <h3>Built through every economic cycle</h3>
       </div>
       <ol class="timeline">
-        <li><span class="yr">The beginning</span><b>Makiling Hills &amp; Woodlands</b><p>Our first hillside residential communities in Laguna.</p></li>
-        <li><span class="yr">1997</span><b>One McKinley Place, BGC</b><p>43-storey luxury tower, a joint venture with Urban Bank.</p></li>
-        <li><span class="yr">2003 – 2008</span><b>Fairways Tower, BGC</b><p>29 storeys and almost 600 units, launched and completed.</p></li>
-        <li><span class="yr">2015 – 2017</span><b>PDS-Ibiza 2</b><p>Socialized housing with Holiday Homes, Inc., sold out in two years.</p></li>
-        <li class="now"><span class="yr">Today</span><b>Mango Grove · Hacienda del Sol · Lipa · Silang</b><p>New communities for every stage of life.</p></li>
+        <li><span class="yr">1995</span><b>RFM Properties Holdings, Inc.</b><p>Established to build assets of its own, later renamed Philippine Townships, Inc. to expand into industrial estates.</p></li>
+        <li><span class="yr">Late 1990s</span><b>Industrial estates &amp; first high-rise</b><p>Manggahan Light Industrial Park, Philtown Technology Park, LISP 3, and One McKinley Place in BGC.</p></li>
+        <li><span class="yr">2008</span><b>Philtown Properties, Inc.</b><p>Adopted its present name and became publicly owned as RFM distributed 81% of shares to about 3,000 shareholders.</p></li>
+        <li><span class="yr">2011 – 2017</span><b>Studio A Condominium</b><p>Joint venture with Filinvest Land in Loyola Heights, Quezon City, completed in the last quarter of 2017.</p></li>
+        <li class="now"><span class="yr">Today</span><b>Plantacion Del Sol · Hacienda Del Sol · The Mango Grove</b><p>Ongoing communities in Batangas with joint-venture partners.</p></li>
       </ol>
       <div class="journey-stats">
-        <div><b>20+</b><span>Projects</span></div>
-        <div><b>3</b><span>Segments<br/>socialized · mid · upscale</span></div>
-        <div><b>2</b><span>Industrial<br/>estates</span></div>
+        <div><b>1995</b><span>Established</span></div>
+        <div><b>2008</b><span>Renamed<br/>Philtown Properties</span></div>
+        <div><b>28 ha</b><span>The Mango Grove<br/>Batangas</span></div>
       </div>
     </div>
+
     <div class="reveal">
-      <span class="eyebrow">Who we are</span>
-      <h2>A developer with a legacy of landmark communities.</h2>
-      <p class="lead">Philtown Properties, Inc. is a Makati-based real estate developer. We began with Makiling Hills and Woodlands, moved into upscale subdivisions with Tagaytay Heights, and entered the high-end condominium market with One McKinley Place and Fairways Tower in Bonifacio Global City.</p>
+      <span class="eyebrow">Our company</span>
+      <h2>Philtown Properties, Inc.</h2>
+      <p class="lead">Philtown began in 1995 as RFM Properties Holdings, Inc. Through the 1997 Asian financial crisis and the 2008 global crisis, it sold raw lands, entered joint ventures and focused on horizontal development to strengthen its remaining assets, then took its present name in 2008.</p>
+
+      <details class="history">
+        <summary>Read our full story</summary>
+        <p>Among PPI's projects are mid-income residential subdivisions in Calamba, Laguna: Glenwood Park, Ridgemont South, Makiling Hills and Woodlands. The company then moved into upscale projects, starting with Tagaytay Heights in Tagaytay City.</p>
+        <p>By the late 1990s it had expanded into industrial estates: Manggahan Light Industrial Park in Pasig City, Philtown Technology Park in Tanauan, Batangas, and the joint Light Industry &amp; Science Park 3 in Batangas.</p>
+        <p>It also began building high-rise condominiums: One McKinley Place in Bonifacio Global City, followed by Fairways Tower in BGC, The Metropolitan in Makati and WH Taft Residences in Manila. One McKinley Place and Fairways Tower have been completed and turned over to buyers. WH Taft Residences has been under Double Dragon Properties Corp. since 2012, and The Metropolitan was put on hold.</p>
+        <p>In 2008, parent company RFM Corporation declared 81% of its shares as property dividends to its 3,000 shareholders, making PPI publicly owned. By 2012, RFM had declared all its remaining PPI shares as property dividends.</p>
+        <p>In 2011, PPI entered a joint venture with Filinvest Land, Inc. for Studio A Condominium on PPI's 1,147 sqm lot in Loyola Heights, Quezon City. PPI is the landowner and FLI the developer. Construction was completed in the last quarter of 2017.</p>
+        <p>Today PPI's ongoing projects are Plantacion Del Sol and Hacienda Del Sol, both in Batangas under joint venture with Holiday Homes, Inc., and The Mango Grove, a 28-hectare subdivision in Batangas partnered with C-Belle Development Corporation. These projects are close to completion and are marketed through PPI's accredited real estate brokers, while Studio A is marketed by Filinvest Land.</p>
+      </details>
+
       <div class="mv">
         <div class="mv-card">
           <div class="mv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
           <h3>Mission</h3>
-          <p>To be a leading real estate developer of self-contained, sustainable communities with the infrastructure, facilities and services needed for balanced living.</p>
+          <p>To be a leading real estate development company focused on the creation of self-contained, sustainable communities complete with infrastructure, facilities and services to ensure a well-balanced living environment.</p>
         </div>
         <div class="mv-card">
           <div class="mv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
           <h3>Vision</h3>
-          <p>To be a leading provider of corporate real estate services.</p>
+          <p>To be a leading corporate real estate service provider.</p>
         </div>
       </div>
     </div>
@@ -709,11 +703,13 @@ const PROJECTS = [
   { name:'Manggahan Village', status:'completed', type:'Residential', category:'Vertical',
     desc:'A completed Philtown vertical residential project.',
     photos:[['b72278bac30a4ef1a339fad7d226ddf1~mv2.jpg','Manggahan Village']] },
-  { name:'WH Taft', status:'completed', type:'Residential Building', category:'Vertical',
-    desc:'A completed Philtown building project.',
+  { name:'WH Taft', status:'completed', type:'Residential Building', category:'Vertical', location:'Manila',
+    desc:'WH Taft Residences in Manila, now under Double Dragon Properties Corp. since 2012.',
     photos:[['74e302a10dbe4d06996fbb353db9f348~mv2.png','WH Taft building']] },
-  { name:'Studio A – Katipunan', status:'completed', type:'Condominium', category:'Vertical', location:'Katipunan, Quezon City',
-    desc:'A completed condominium project along Katipunan.',
+  { name:'Studio A – Katipunan', status:'completed', type:'Condominium', category:'Vertical', location:'Loyola Heights, Quezon City',
+    partner:'Joint venture with Filinvest Land, Inc.',
+    desc:'Joint venture with Filinvest Land on Philtown\'s 1,147 sqm lot in Loyola Heights, Quezon City. Philtown is the landowner and Filinvest Land the developer. Completed in the last quarter of 2017.',
+    facts:{'Lot area':'1,147 sqm','Completed':'Q4 2017'},
     photos:[['daa4a8952fc44a10a42b1874346b4e27~mv2.jpg','Studio A']] },
   { name:'Light Industry & Science Park III', status:'completed', type:'Industrial Estate', category:'Industrial',
     desc:'A 124-hectare industrial park. Philtown sold its 40% stake to joint-venture partner SPPI in 2011.',
@@ -794,7 +790,6 @@ function closeModal(){ modal.classList.remove('open'); modal.setAttribute('aria-
 grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openProject(PROJECTS[+c.dataset.i]); });
 document.getElementById('modalClose').onclick = closeModal;
 modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 document.getElementById('mInquire').addEventListener('click', () => {
   const p = activeProject; closeModal();
   if (p.status === 'completed') { setType('title'); selectOpt('fTProject', p.name); }
@@ -867,6 +862,7 @@ const header = document.getElementById('header');
 const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
 window.addEventListener('scroll', onScroll, { passive:true }); onScroll();
 
+/* Mobile menu */
 const mm = document.getElementById('mobileMenu');
 const mmOverlay = document.getElementById('mmOverlay');
 const setMenu = open => {
@@ -876,9 +872,9 @@ const setMenu = open => {
 document.getElementById('burger').onclick = () => setMenu(true);
 document.getElementById('menuClose').onclick = () => setMenu(false);
 mmOverlay.onclick = () => setMenu(false);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(false); closeModal(); } });
 mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-// Highlight the section you're currently viewing
+// Highlight the section currently in view
 const mmLinks = [...mm.querySelectorAll('.mm-links a')];
 const secObs = new IntersectionObserver(es => es.forEach(en => {
   if (en.isIntersecting) mmLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id));
